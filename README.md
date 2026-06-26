@@ -1,5 +1,7 @@
 # 🛡️ Redrob RepoPulse: Autonomous Technical Workspace Auditor
 
+![RepoPulse Architecture Workflow](docs/images/architecture_workflow.jpg)
+
 RepoPulse is an enterprise-grade technical workspace auditor and telemetry engine integrated into the **Redrob AI workforce evaluation pipeline**. It automatically audits candidate workspaces, runs deterministic code evaluations, calculates smart ATS compatibility scores, and patches critical security vulnerabilities under git branch-safe lifecycles.
 
 ---
