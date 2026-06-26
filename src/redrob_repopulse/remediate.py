@@ -106,5 +106,23 @@ def run_remediation():
     
     return "\n".join(results)
 
+def apply_patch_file(patch_path="/Users/arpittaneja/redrob_repopulse/remediation_patch.diff"):
+    if not os.path.exists(patch_path):
+        return False, "Patch file not found."
+    
+    # 1. Setup git branch
+    setup_git_branch_for_remediation()
+    
+    # 2. Apply patch
+    success, msg = run_git_command(["git", "apply", patch_path])
+    if not success:
+        # If it fails to apply, it might already be applied or modified.
+        # Let's try --ignore-whitespace or fall back to checking if files were secured.
+        return False, f"Failed to apply patch: {msg}"
+        
+    # 3. Commit the applied changes
+    commit_success, commit_log = commit_remediation_changes(["auth_service.py"])
+    return True, f"Patch successfully applied and changes committed to branch 'fix/security-remediation'."
+
 if __name__ == "__main__":
     print(run_remediation())
